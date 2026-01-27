@@ -38,10 +38,18 @@ network=SpaceNetwork(level=3)
 Earth=Planet_Earth('Earth',0)
 Sat1=Satellite('Sat1',100)
 Sat2=Satellite('Sat2',200)
+Sat3=Satellite('Sat3',300)
+Sat4=Satellite('Sat4',400)
 
 new_massage=Packet('its working', Sat1 , Sat2 )
 p_final=Packet('hello from earth',Sat1,Sat2)
-p_earth_to_sat1=RelayPacket(p_final,Earth,Sat1)
+p_final2=Packet('Hello from Earth',Earth,Sat4)
+p_Sat3_to_Sat4=RelayPacket(p_final2,Sat3,Sat4)
+p_Sat2_to_Sat3=RelayPacket(p_Sat3_to_Sat4,Sat2,Sat3)
+p_Sat1_to_Sat2=RelayPacket(p_Sat2_to_Sat3,Sat1,Sat2)
+p_earth_to_sat1=RelayPacket(p_Sat1_to_Sat2,Earth,Sat1)
+
+
 
 def transmission_attempt(packet):
     while True:
